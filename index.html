@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171329">
+  <title>A Little World for Aditi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="petal-layer" id="petalLayer" aria-hidden="true"></div>
+  <div class="ambient" aria-hidden="true">
+    <div class="glow glow-one"></div><div class="glow glow-two"></div>
+    <div id="sparkles"></div>
+  </div>
+
+  <audio id="birthdayMusic" loop preload="none">
+    <source src="media/Gone-Gone-Gone.mp3" type="audio/mpeg">
+  </audio>
+
+  <button class="music-toggle" id="musicToggle" type="button" aria-label="Play or pause music">♫ <span>Music</span></button>
+
+  <main>
+    <!-- INTRO -->
+    <section class="screen intro-screen active" id="introScreen">
+      <div class="intro-heart" aria-hidden="true">♥</div>
+      <p class="eyebrow">A LITTLE SOMETHING MADE JUST FOR YOU</p>
+      <h1 class="intro-title">For Aditi<span class="pink">,</span><br><em>with care.</em></h1>
+      <p class="intro-copy">A tiny world of memories, smiles and birthday magic.</p>
+      <button class="primary-btn" id="beginBtn">Open your surprise <span>✦</span></button>
+      <p class="microcopy">Take your time. There's no rush.</p>
+      <div class="panda-scene" data-panda="sleep" aria-label="A sleepy panda resting on a cloud"></div>
+    </section>
+
+    <!-- BIRTHDAY REVEAL -->
+    <section class="screen reveal-screen" id="revealScreen">
+      <p class="eyebrow">TODAY IS YOUR DAY</p>
+      <h2 class="birthday-title">Happy<br><span>Birthday</span><i>♡</i></h2>
+      <p class="reveal-name">Aditi</p>
+      <p class="reveal-copy">Wishing you a year filled with little joys, brave dreams<br class="desktop-only"> and beautiful new beginnings.</p>
+      <button class="primary-btn" id="toTreeBtn">There's more <span>→</span></button>
+      <div class="panda-scene" data-panda="cake" aria-label="A panda celebrating with birthday cake"></div>
+    </section>
+
+    <!-- BLOSSOM TREE -->
+    <section class="screen tree-screen" id="treeScreen">
+      <p class="eyebrow">A LITTLE SYMBOL FOR YOUR DAY</p>
+      <div class="tree-scene" aria-label="An animated tree blooming with pink flowers">
+        <div class="tree-trunk"></div>
+        <div class="tree-branch branch-left"></div>
+        <div class="tree-branch branch-right"></div>
+        <div class="blossom-canopy" id="blossomCanopy"></div>
+        <div class="ground-line"></div>
+      </div>
+      <h2 class="tree-title">May your year <em>bloom.</em></h2>
+      <p class="tree-copy">A little rose garden for a girl who loves roses. May your year bloom with good things. 🌹</p>
+      <button class="primary-btn" id="enterWorldBtn">Explore your little world <span>✦</span></button>
+      <div class="panda-scene" data-panda="rose" aria-label="A panda holding a rose"></div>
+    </section>
+
+    <!-- HOME -->
+    <section class="screen home-screen" id="homeScreen">
+      <header class="home-header">
+        <p class="eyebrow">A LITTLE WORLD, JUST FOR YOU</p>
+        <h2>Happy birthday, <span>Aditi</span> ♡</h2>
+        <p>Pick a little door and see what's inside.</p>
+      </header>
+      <div class="nickname-note">For adu · bandariya · panda · sleeping princess</div>
+      <div class="door-grid">
+        <button class="door-card" data-open="games"><span class="door-icon">✧</span><b>Play corner</b><small>Three little games</small></button>
+        <button class="door-card" data-open="quiz"><span class="door-icon">♡</span><b>Little questions</b><small>A playful birthday quiz</small></button>
+        <button class="door-card" data-open="gallery"><span class="door-icon">▧</span><b>Photo garden</b><small>Pictures and moments</small></button>
+        <button class="door-card" data-open="notes"><span class="door-icon">✉</span><b>Little envelopes</b><small>Messages from me</small></button>
+        <button class="door-card" data-open="video"><span class="door-icon">▶</span><b>A tiny film</b><small>A birthday video</small></button>
+        <button class="door-card featured-door" data-open="letter"><span class="door-icon">❀</span><b>One final letter</b><small>Read whenever you like</small></button>
+      </div>
+      <p class="home-footer">Made with thought, for your birthday. <span>✦</span></p>
+      <div class="panda-scene" data-panda="bamboo" aria-label="A panda eating bamboo"></div>
+    </section>
+
+    <!-- GAMES HUB -->
+    <section class="screen content-screen" id="gamesScreen">
+      <button class="back-btn" data-back>← Back to your world</button>
+      <p class="eyebrow">THE PLAY CORNER</p><h2 class="section-title">A little fun <em>for you.</em></h2>
+      <div class="game-list">
+        <article class="game-card">
+          <div class="game-symbol">✦</div><div><h3>Catch the stars</h3><p>Catch as many stars and roses as you can in 25 seconds.</p></div>
+          <button class="small-btn" id="startStars">Play</button>
+        </article>
+        <article class="game-card">
+          <div class="game-symbol">♡</div><div><h3>Aditi’s memory match</h3><p>Match pairs inspired by momos, roses, rainy days and her favourites.</p></div>
+          <button class="small-btn" id="startMemory">Play</button>
+        </article>
+        <article class="game-card">
+          <div class="game-symbol">?</div><div><h3>How well do you know Aditi?</h3><p>Ten playful questions about her favourite things and little quirks.</p></div>
+          <button class="small-btn" data-open="quiz">Play</button>
+        </article>
+      </div>
+      <div class="game-panel hidden" id="starGame">
+        <div class="game-top"><h3>Catch the stars ✦</h3><span id="starScore">Stars: 0 · Time: 20</span></div>
+        <p>Tap as many stars as you can!</p><div class="star-field" id="starField"></div>
+        <button class="small-btn" id="restartStars">Start / restart</button>
+        <div class="panda-scene panda-inline" data-panda="momo" aria-label="A panda eating momos"></div>
+      </div>
+      <div class="game-panel hidden" id="memoryGame">
+        <div class="game-top"><h3>Memory match ♡</h3><span id="memoryStatus">Find all pairs</span></div>
+        <div class="memory-grid" id="memoryGrid"></div>
+        <button class="small-btn" id="restartMemory">Shuffle again</button>
+        <div class="panda-scene panda-inline" data-panda="play" aria-label="A panda playing"></div>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section class="screen content-screen" id="quizScreen">
+      <button class="back-btn" data-back>← Back to your world</button>
+      <p class="eyebrow">A FEW LITTLE QUESTIONS</p><h2 class="section-title">Birthday <em>quiz.</em></h2>
+      <p class="section-intro">Ten little questions about Aditi. Pick an answer and see if you know the details. No pressure—just for fun. ♡</p>
+      <div class="quiz-card">
+        <div class="quiz-progress" id="quizProgress">QUESTION 1 OF 10</div>
+        <h3 id="quizQuestion">Which food would make Aditi happiest?</h3>
+        <div class="answer-list" id="answerList"></div>
+        <p class="quiz-feedback" id="quizFeedback" aria-live="polite"></p>
+        <button class="small-btn hidden" id="nextQuestion">Next question →</button>
+      </div>
+      <div class="panda-scene" data-panda="grumpy" aria-label="A cute grumpy panda"></div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="screen content-screen" id="galleryScreen">
+      <button class="back-btn" data-back>← Back to your world</button>
+      <p class="eyebrow">A SMALL PHOTO GARDEN</p><h2 class="section-title">Little <em>snapshots.</em></h2>
+      <p class="section-intro">Add only photos you're comfortable sharing with her. Replace the sample cards with your chosen pictures.</p>
+      <div class="photo-grid" id="photoGrid">
+        <figure class="photo-card"><div class="photo-placeholder">✿</div><figcaption>A favourite little moment</figcaption></figure>
+        <figure class="photo-card"><div class="photo-placeholder">☾</div><figcaption>A memory worth keeping</figcaption></figure>
+        <figure class="photo-card"><div class="photo-placeholder">♡</div><figcaption>A smile from the past</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- NOTES -->
+    <section class="screen content-screen" id="notesScreen">
+      <button class="back-btn" data-back>← Back to your world</button>
+      <p class="eyebrow">OPEN WHEN YOU FEEL LIKE IT</p><h2 class="section-title">Little <em>envelopes.</em></h2>
+      <p class="section-intro">A few small notes, tucked away like little keepsakes.</p>
+      <div class="envelope-grid" id="envelopeGrid"></div>
+      <div class="panda-scene" data-panda="rose" aria-label="A panda holding a rose"></div>
+      <div class="note-modal hidden" id="noteModal" role="dialog" aria-modal="true">
+        <div class="note-paper"><button class="close-modal" id="closeNote" aria-label="Close">×</button><p class="eyebrow">A LITTLE NOTE</p><h3 id="noteTitle"></h3><p id="noteBody"></p></div>
+      </div>
+    </section>
+
+    <!-- 18-CHAPTER ILLUSTRATED PANDA STORY WITH TWO REAL VIDEO INTERLUDES -->
+    <section class="screen content-screen" id="videoScreen">
+      <button class="back-btn" data-back>← Back to your world</button>
+      <p class="eyebrow">18 CHAPTERS • ONE LITTLE PANDA ADVENTURE</p>
+      <h2 class="section-title">The Little Panda's <em>18 Wishes.</em></h2>
+      <p class="section-intro">A little storybook journey made for your 18th birthday. Read each chapter, enjoy the two little memory films, and let the petals lead the way.</p>
+      <div class="story-stage" id="storyStage">
+        <div class="story-sky" aria-hidden="true">✦　🌙　✧　🌸　✦</div>
+        <div class="story-art-wrap" id="storyArtWrap">
+          <img class="story-art" id="storyArtwork" src="story-art/chapter-01.jpg" alt="A sleepy panda in a dreamy cherry-blossom world">
+          <div class="story-art-glow" aria-hidden="true"></div>
+        </div>
+        <video class="story-video hidden" id="storyVideo" controls playsinline preload="metadata"></video>
+        <p class="story-kicker" id="storyKicker">CHAPTER 01 • A LITTLE BEGINNING</p>
+        <h3 id="storyTitle">Once upon a sleepy day…</h3>
+        <p id="storyText">In a dreamy world of cherry blossoms, a little panda was sleeping peacefully, unaware that a very special day had arrived.</p>
+        <div class="story-progress-track"><div class="story-progress-fill" id="storyProgressFill"></div></div>
+        <div class="story-count" id="storyCount">Chapter 1 of 18</div>
+        <div class="story-controls">
+          <button class="small-btn" id="storyPrev" disabled>← Back</button>
+          <button class="primary-btn" id="storyNext">Next chapter ✦</button>
+        </div>
+      </div>
+      <p class="story-note">Tip: tap the music button whenever you want to hear your birthday song. The two personal video clips appear naturally between the story chapters.</p>
+    </section>
+
+    <!-- LETTER -->
+    <section class="screen content-screen letter-screen" id="letterScreen">
+      <button class="back-btn" data-back>← Back to your world</button>
+      <p class="eyebrow">A NOTE FOR YOUR BIRTHDAY</p><h2 class="section-title">A letter, <em>from me.</em></h2>
+      <article class="letter-paper">
+        <div class="letter-flower">✿</div>
+        <p class="letter-dear">Dear Aditi,</p>
+        <p>Happy birthday, Aditi. I hope this year brings you happiness, good health, peaceful days and countless little reasons to smile.</p>
+        <p>I hope you get plenty of momos, a little extra kaju katli, rainy afternoons, cosy winter days and, someday, that lovely trip to Dehradun you dream about.</p>
+        <p>I still remember 7 December 2025 — the first time we met outside, at Domino’s. It is one of those dates I will remember with a quiet smile.</p>
+        <p>Keep your playful, childish side, keep dreaming, and keep finding joy in the little things. I hope life gives you beautiful memories, kind people and many new places to explore.</p>
+        <p>Have a lovely birthday. Whatever the future brings, I genuinely wish you well.</p>
+        <p class="letter-signoff">With warm wishes,<br><span>— your Sheetu</span></p>
+      </article>
+      <p class="letter-edit-hint">A little birthday wish, from your Sheetu. ♡</p>
+    </section>
+
+    <footer class="site-footer">A little birthday world <span>♡</span></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
